@@ -1,0 +1,9 @@
+.products-list {
+    width: 100%;
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
