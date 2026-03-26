@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import './styles/App.css';
 import { ProductForm } from '../features/products/components/ProductForm/ProductForm';
 import { ProductsList } from '../features/products/components/ProductsList/ProductsList';
@@ -7,26 +6,8 @@ import { useProducts } from '../features/products/hooks/useProducts';
 import { useStockMovements } from '../features/stock-movements/hooks/useStockMovements';
 
 const App = () => {
-  const { products, handleAddProduct, handleDeactivateProduct, handleApplyMovement } = useProducts();
-  const { handleAddMovement } = useStockMovements(handleApplyMovement);
-
-  const [isProductFormOpen, setIsProductFormOpen] = useState(false);
-  const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
-
-  const handleOpenProductForm = () => setIsProductFormOpen(true);
-  const handleCloseProductForm = () => setIsProductFormOpen(false);
-
-  const handleOpenMovementForm = (productId: string) => {
-    setSelectedProductId(productId);
-  };
-
-  const handleCloseMovementForm = () => {
-    setSelectedProductId(null);
-  };
-
-  const selectedProduct = selectedProductId
-    ? products.find((p) => p.id === selectedProductId) ?? null
-    : null;
+  const { products, handleAddProduct, handleDeactivateProduct, handleApplyMovement, isProductFormOpen, handleOpenProductForm, handleCloseProductForm } = useProducts();
+  const { handleAddMovement, selectedProduct, handleOpenMovementForm, handleCloseMovementForm } = useStockMovements(handleApplyMovement, products);
 
   return (
     <main className="app">

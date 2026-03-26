@@ -7,6 +7,7 @@ import { applyMovement } from '../../stock-movements/services/stockMovements.ser
 
 export function useProducts() {
   const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [isProductFormOpen, setIsProductFormOpen] = useState(false);
 
   const handleAddProduct = (newProduct: Product) => {
     setProducts((prev) => addProduct(prev, newProduct));
@@ -20,10 +21,16 @@ export function useProducts() {
     setProducts((prev) => applyMovement(prev, movement));
   };
 
+  const handleOpenProductForm = () => setIsProductFormOpen(true);
+  const handleCloseProductForm = () => setIsProductFormOpen(false);
+
   return {
     products,
     handleAddProduct,
     handleDeactivateProduct,
     handleApplyMovement,
+    isProductFormOpen,
+    handleOpenProductForm,
+    handleCloseProductForm,
   };
 }
